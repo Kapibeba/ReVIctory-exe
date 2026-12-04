@@ -1,1 +1,16 @@
+name: build-exe
+on: workflow_dispatch
 
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install
+      - run: cargo build --locked --release -p victory
+      - uses: actions/upload-artifact@v6
+        with:
+          name: victory-exe
+          path: target/release/victory.exe
+          if-no-files-found: error
